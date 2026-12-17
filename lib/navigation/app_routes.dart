@@ -1,19 +1,29 @@
 import 'package:flutter/material.dart';
-import '../tubes/modul3_demo.dart';
+
+import '../models/book.dart';
+import '../pages/app_pages.dart';
+import 'kerangka_navigasi.dart';
+
 class AppRoutes {
-  static const beranda = '/';
-  static const sensor = '/sensor/detail';
-  static const tentang = '/tentang';
+  static const beranda = '/',
+      katalog = '/katalog',
+      detail = '/buku/detail',
+      keranjang = '/keranjang',
+      tentang = '/tentang';
   static Map<String, WidgetBuilder> daftarRoute() => {
-    beranda: (_) => const AgriShell(), tentang: (_) => const AboutPage(),
+    beranda: (_) => const KerangkaNavigasi(),
+    keranjang: (_) => const KeranjangPage(),
+    tentang: (_) => const InformasiPage(),
   };
-  static Route<dynamic>? bentukRoute(RouteSettings settings) {
-    if (settings.name == sensor && settings.arguments is String) {
-      return MaterialPageRoute<void>(settings: settings,
-        builder: (_) => SensorDetailPage(name: settings.arguments! as String));
-    }
-    return null;
-  }
+  static Route<dynamic>? bentukRoute(RouteSettings settings) =>
+      settings.name == detail && settings.arguments is Book
+      ? MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => DetailBukuPage(book: settings.arguments! as Book),
+        )
+      : null;
   static Route<dynamic> routeTidakDikenal(RouteSettings settings) =>
-      MaterialPageRoute<void>(builder: (_) => UnknownPage(name: settings.name ?? ''));
+      MaterialPageRoute<void>(
+        builder: (_) => RuteTidakDikenal(nama: settings.name ?? ''),
+      );
 }

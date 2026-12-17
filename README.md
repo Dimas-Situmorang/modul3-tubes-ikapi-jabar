@@ -1,31 +1,24 @@
-# Modul 3 Tugas Akhir - AgriSense Mobile
+# Modul 3 Tugas Akhir - IKAPI Jawa Barat
 
-Repositori: https://github.com/Dimas-Situmorang/modul3-tubes-agrisense
+Aplikasi Flutter bertema katalog e-book penerbit anggota IKAPI Jawa Barat untuk Soal Tugas Akhir Modul 3 PPBL.
 
-Laporan PDF: [output/pdf/Modul3_TugasAkhir_707012400086_Dimas_Setiawan_Situmorang.pdf](output/pdf/Modul3_TugasAkhir_707012400086_Dimas_Setiawan_Situmorang.pdf)
+Acuan domain dan UI/UX: https://github.com/ghazyAlghifari508/prototype-IKAPI
+
+Data judul, penerbit, harga, dan transaksi adalah data ilustrasi untuk demonstrasi tugas.
 
 ## Fitur
 
-- Provider mengelola sensor favorit dan jumlah pembacaan baru.
-- setState menampilkan status penyimpanan sebelum state bersama diperbarui.
-- Badge Riwayat dan halaman Ringkasan membaca perubahan state.
-- Startup aplikasi AgriSense asli tetap tersedia tanpa flag demo.
+- ChangeNotifierProvider dipasang di atas MaterialApp.
+- Favorit dan keranjang dikelola Provider; katalog, Favorit, dan Keranjang membaca perubahan yang sama.
+- setState menampilkan proses tambah buku.
 
-## Menjalankan aplikasi
+## Menjalankan
 
-```sh
 flutter pub get
-flutter run --dart-define=PPBL_DEMO=true
-```
+flutter run
 
-Flag `PPBL_DEMO=true` menjalankan implementasi untuk modul ini. Tanpa flag tersebut, aplikasi AgriSense yang sudah tersedia dijalankan seperti biasa.
+## Pengumpulan
 
-## Dokumentasi
+[Laporan PDF Modul 3 (praktikum + tugas akhir)](https://github.com/Dimas-Situmorang/modul3-praktikum-nusantara/blob/main/output/pdf/Modul3_707012400086_Dimas_Setiawan_Situmorang.pdf)
 
-Tangkapan layar emulator tersedia di [`docs/screenshots/`](docs/screenshots/).
-
-## Identitas
-
-Dimas Setiawan Situmorang - 707012400086  
-PPBL - SIKC 48-03 - Telkom University  
-Tahun akademik 2026-2027
+Repo praktikum: https://github.com/Dimas-Situmorang/modul3-praktikum-nusantara
